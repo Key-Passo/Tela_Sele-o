@@ -10,9 +10,7 @@ import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
-import java.awt.RadialGradientPaint;
 import java.awt.RenderingHints;
-import java.awt.Point;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.geom.RoundRectangle2D;
@@ -22,6 +20,8 @@ public class TelaPrincipal extends JFrame {
 
     private static final long serialVersionUID = 1L;
 
+    // Cor de fundo mais escura 
+    private final Color COR_FUNDO = new Color(13, 22, 36);
     private final Color AZUL_NEON = new Color(0, 136, 255);
     private final Color BG_BOTAO = new Color(20, 32, 52);
     private final Color BG_BOTAO_HOVER = new Color(30, 48, 75);
@@ -29,39 +29,26 @@ public class TelaPrincipal extends JFrame {
     private final Color CINZA_TEXTO = new Color(150, 165, 190);
 
     public TelaPrincipal() {
-        setTitle("KeyPasso - Menu Principal");
+        setTitle("KeyPasso - Tela de Seleção");
         setSize(850, 520);
         setMinimumSize(new Dimension(800, 480));
         setResizable(true);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
 
-        // Painel de Fundo com gradiente e linha divisória vertical no centro
+        // Painel de Fundo com a cor azul escura  e a linha divisória vertical
         JPanel panelBackground = new JPanel() {
             private static final long serialVersionUID = 1L;
-            @Override
             protected void paintComponent(Graphics g) {
                 super.paintComponent(g);
                 Graphics2D g2 = (Graphics2D) g.create();
                 g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
 
-                java.awt.GradientPaint gp = new java.awt.GradientPaint(
-                    0, 0, new Color(18, 28, 48),
-                    getWidth(), getHeight(), new Color(6, 10, 18)
-                );
-                g2.setPaint(gp);
+                // Tela de fundo com o azul escuro 
+                g2.setColor(COR_FUNDO);
                 g2.fillRect(0, 0, getWidth(), getHeight());
 
-                RadialGradientPaint rgb = new RadialGradientPaint(
-                    new Point(getWidth() / 4, getHeight() / 2),
-                    500f,
-                    new float[]{0.0f, 1.0f},
-                    new Color[]{new Color(0, 110, 220, 35), new Color(0, 0, 0, 120)}
-                );
-                g2.setPaint(rgb);
-                g2.fillRect(0, 0, getWidth(), getHeight());
-
-                // Linha divisória fina bem no meio da tela
+                // Linha divisória no meio da tela
                 int xLinha = getWidth() / 2;
                 g2.setColor(new Color(255, 255, 255, 30));
                 g2.setStroke(new BasicStroke(1f));
@@ -77,10 +64,8 @@ public class TelaPrincipal extends JFrame {
         // LADO ESQUERDO: LOGOTIPO DA CHAVE E TEXTO
         // ==========================================
 
-        // Painel para desenhar a chave exatamente como na referência
         JPanel panelLogo = new JPanel() {
             private static final long serialVersionUID = 1L;
-            @Override
             protected void paintComponent(Graphics g) {
                 super.paintComponent(g);
                 Graphics2D g2 = (Graphics2D) g.create();
@@ -117,7 +102,7 @@ public class TelaPrincipal extends JFrame {
                 g2.fillOval(cx - 20, cy - 20, 40, 40);
 
                 // 5. Furo Central Escuro
-                g2.setColor(new Color(13, 17, 23));
+                g2.setColor(COR_FUNDO);
                 g2.fillOval(cx - 8, cy - 8, 16, 16);
 
                 g2.dispose();
@@ -153,7 +138,6 @@ public class TelaPrincipal extends JFrame {
 
         JPanel panelCabecalho = new JPanel() {
             private static final long serialVersionUID = 1L;
-            @Override
             protected void paintComponent(Graphics g) {
                 super.paintComponent(g);
                 Graphics2D g2 = (Graphics2D) g.create();
@@ -187,7 +171,6 @@ public class TelaPrincipal extends JFrame {
         JButton btnContatos = criarBotaoComIcone("Agenda de Contatos", "contatos");
         btnContatos.setBounds(460, 170, 310, 42);
         btnContatos.addActionListener(new ActionListener() {
-            @Override
             public void actionPerformed(ActionEvent e) {
                 JOptionPane.showMessageDialog(null, "Abrindo a Agenda de Contatos...");
             }
@@ -197,7 +180,6 @@ public class TelaPrincipal extends JFrame {
         JButton btnAnotacoes = criarBotaoComIcone("Agenda de Anotações", "anotacoes");
         btnAnotacoes.setBounds(460, 228, 310, 42);
         btnAnotacoes.addActionListener(new ActionListener() {
-            @Override
             public void actionPerformed(ActionEvent e) {
                 JOptionPane.showMessageDialog(null, "Abrindo a Agenda de Anotações...");
             }
@@ -207,7 +189,6 @@ public class TelaPrincipal extends JFrame {
         JButton btnVoltar = criarBotaoComIcone("Voltar", "voltar");
         btnVoltar.setBounds(535, 286, 160, 38);
         btnVoltar.addActionListener(new ActionListener() {
-            @Override
             public void actionPerformed(ActionEvent e) {
                 JOptionPane.showMessageDialog(null, "Voltando para a tela de cadastro...");
             }
@@ -221,7 +202,6 @@ public class TelaPrincipal extends JFrame {
     private JButton criarBotaoComIcone(String texto, String tipoIcone) {
         JButton btn = new JButton(texto) {
             private static final long serialVersionUID = 1L;
-            @Override
             protected void paintComponent(Graphics g) {
                 Graphics2D g2 = (Graphics2D) g.create();
                 g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
